@@ -105,7 +105,7 @@ function ProjectsMinimal() {
         {PROJECTS.map((project) => (
           <a className="minimal-project-card" href={project.url} target="_blank" rel="noreferrer" key={project.name}>
             <div className="minimal-project-header"><h3 className="minimal-project-title">{project.name}</h3><span className="minimal-project-url">↗</span></div>
-            <p className="minimal-project-stack">{project.stack}</p><p className="minimal-project-desc">{project.desc}</p>
+            <p className="minimal-project-stack">{project.stack}</p>{project.desc && <p className="minimal-project-desc">{project.desc}</p>}
             <div className="minimal-project-tags">{project.tags.map((tag) => <span className="minimal-tag" key={tag}>{tag}</span>)}</div>
           </a>
         ))}
@@ -226,7 +226,7 @@ function ExperienceTerminal() {
 function SubdomainsTerminal() {
   return <div><Prompt command="ls -la ./subdomains" /><div className="terminal-card-grid">
     {PROJECTS.map((project, projectIndex) => (
-      <a className="terminal-card" href={project.url} target="_blank" rel="noreferrer" key={project.name}><div className="terminal-card-header"><h3 className="terminal-card-title">{project.name}</h3><span className="terminal-card-url">↗ online</span></div><p className="terminal-card-stack">{project.stack}</p><p className="terminal-card-desc">{project.desc}</p><div className="terminal-card-tags">{project.tags.map((tag, index) => <span className={`terminal-tag ${projectIndex === 0 && index === 1 ? 'green' : projectIndex === 1 && index === 2 ? 'purple' : ''}`} key={tag}>{tag}</span>)}</div></a>
+      <a className="terminal-card" href={project.url} target="_blank" rel="noreferrer" key={project.name}><div className="terminal-card-header"><h3 className="terminal-card-title">{project.name}</h3><span className="terminal-card-url">↗ online</span></div><p className="terminal-card-stack">{project.stack}</p>{project.desc && <p className="terminal-card-desc">{project.desc}</p>}<div className="terminal-card-tags">{project.tags.map((tag, index) => <span className={`terminal-tag ${projectIndex === 0 && index === 1 ? 'green' : projectIndex === 1 && index === 2 ? 'purple' : ''}`} key={tag}>{tag}</span>)}</div></a>
     ))}
   </div></div>
 }
