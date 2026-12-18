@@ -27,36 +27,17 @@ export const EXPERIENCE = [
   },
 ] as const
 
-export const PROJECTS = [
-  {
-    name: subdomains[0].name,
-    desc: subdomains[0].desc,
-    stack: 'TypeScript · React · Milvus · LangChain',
-    tags: ['TypeScript', 'React', 'Milvus', 'LangChain'],
-    url: subdomains[0].url,
-  },
-  {
-    name: subdomains[1].name,
-    desc: subdomains[1].desc,
-    stack: 'Python · FastAPI · React · Grafana',
-    tags: ['Python', 'FastAPI', 'React', 'Grafana'],
-    url: subdomains[1].url,
-  },
-  {
-    name: subdomains[2].name,
-    desc: subdomains[2].desc,
-    stack: 'TypeScript · React Flow · WebSocket · PostgreSQL',
-    tags: ['TypeScript', 'React Flow', 'WebSocket', 'PostgreSQL'],
-    url: subdomains[2].url,
-  },
-  {
-    name: subdomains[3].name,
-    desc: subdomains[3].desc,
-    stack: 'Python · FastAPI · React · SQLite',
-    tags: ['Python', 'FastAPI', 'React', 'SQLite'],
-    url: subdomains[3].url,
-  },
+const PROJECT_PRESENTATION = [
+  { stack: 'TypeScript · React · Milvus · LangChain', tags: ['TypeScript', 'React', 'Milvus', 'LangChain'] },
+  { stack: 'Python · FastAPI · React · Grafana', tags: ['Python', 'FastAPI', 'React', 'Grafana'] },
+  { stack: 'TypeScript · React Flow · WebSocket · PostgreSQL', tags: ['TypeScript', 'React Flow', 'WebSocket', 'PostgreSQL'] },
+  { stack: 'Python · FastAPI · React · SQLite', tags: ['Python', 'FastAPI', 'React', 'SQLite'] },
 ] as const
+
+export const PROJECTS = subdomains.map(({ index, ...subdomain }) => ({
+  ...subdomain,
+  ...(PROJECT_PRESENTATION[index - 1] ?? { stack: 'Hosted application', tags: ['Web app'] }),
+}))
 
 export const SKILLS = {
   'AI / ML': ['RAG', 'Vertex AI', 'Gemini', 'FAISS', 'LangChain', 'LLM Eval'],

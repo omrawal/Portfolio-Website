@@ -6,25 +6,32 @@ interface Env {
   VITE_TWITTER_URL: string
   VITE_EMAIL: string
   VITE_PHONE: string
-  VITE_SUBDOMAIN_1_NAME: string
-  VITE_SUBDOMAIN_1_URL: string
-  VITE_SUBDOMAIN_1_DESC: string
-  VITE_SUBDOMAIN_2_NAME: string
-  VITE_SUBDOMAIN_2_URL: string
-  VITE_SUBDOMAIN_2_DESC: string
-  VITE_SUBDOMAIN_3_NAME: string
-  VITE_SUBDOMAIN_3_URL: string
-  VITE_SUBDOMAIN_3_DESC: string
-  VITE_SUBDOMAIN_4_NAME: string
-  VITE_SUBDOMAIN_4_URL: string
-  VITE_SUBDOMAIN_4_DESC: string
+  [key: string]: string | boolean | undefined
 }
 
 export const env = import.meta.env as unknown as Env
 
-export const subdomains = [
-  { name: env.VITE_SUBDOMAIN_1_NAME, url: env.VITE_SUBDOMAIN_1_URL, desc: env.VITE_SUBDOMAIN_1_DESC },
-  { name: env.VITE_SUBDOMAIN_2_NAME, url: env.VITE_SUBDOMAIN_2_URL, desc: env.VITE_SUBDOMAIN_2_DESC },
-  { name: env.VITE_SUBDOMAIN_3_NAME, url: env.VITE_SUBDOMAIN_3_URL, desc: env.VITE_SUBDOMAIN_3_DESC },
-  { name: env.VITE_SUBDOMAIN_4_NAME, url: env.VITE_SUBDOMAIN_4_URL, desc: env.VITE_SUBDOMAIN_4_DESC },
-] as const
+type SubdomainFields = { name?: string; url?: string; desc?: string }
+const subdomainsByIndex = new Map<number, SubdomainFields>()
+
+for (const [key, value] of Object.entries(env)) {
+  const match = /^VITE_SUBDOMAIN_(\d+)_(NAME|URL|DESC)$/.exec(key)
+  if (!match || typeof value !== 'string') continue
+
+  const index = Number(match[1])
+  if (!Number.isSafeInteger(index) || index < 1) continue
+
+  const subdomain = subdomainsByIndex.get(index) ?? {}
+  const trimmedValue = value.trim()
+  if (match[2] === 'NAME') subdomain.name = trimmedValue
+  if (match[2] === 'URL') subdomain.url = trimmedValue
+  if (match[2] === 'DESC') subdomain.desc = trimmedValue
+  subdomainsByIndex.set(index, subdomain)
+}
+
+export const subdomains = Array.from(subdomainsByIndex.entries())
+  .sort(([left], [right]) => left - right)
+  .flatMap(([index, subdomain]) => {
+    if (!subdomain.name || !subdomain.url) return []
+    return [{ index, name: subdomain.name, url: subdomain.url, desc: subdomain.desc ?? '' }]
+  })

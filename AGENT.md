@@ -97,36 +97,17 @@ VITE_SUBDOMAIN_4_URL=https://prompts.omrawal.dev
 VITE_SUBDOMAIN_4_DESC=Prompt versioning, A/B testing, guardrails
 ```
 
-**Type-safe env** — `src/env.ts`:
+Subdomains are discovered dynamically from numbered `VITE_SUBDOMAIN_<N>_*` variables. Both `NAME` and `URL` are required for an entry to render; `DESC` is optional. Use any positive number, including numbers after 4, without changing application code.
+
+**Environment access** — `src/env.ts`:
 ```ts
 interface Env {
   VITE_RESUME_URL: string;
-  VITE_SUBDOMAIN_1_NAME: string;
-  VITE_SUBDOMAIN_1_URL: string;
-  VITE_SUBDOMAIN_1_DESC: string;
-  VITE_SUBDOMAIN_2_NAME: string;
-  VITE_SUBDOMAIN_2_URL: string;
-  VITE_SUBDOMAIN_2_DESC: string;
-  VITE_SUBDOMAIN_3_NAME: string;
-  VITE_SUBDOMAIN_3_URL: string;
-  VITE_SUBDOMAIN_3_DESC: string;
-  VITE_SUBDOMAIN_4_NAME: string;
-  VITE_SUBDOMAIN_4_URL: string;
-  VITE_SUBDOMAIN_4_DESC: string;
 }
 
-declare const importMetaEnv: Env;
-export const env = importMetaEnv as Env;
-
-export const subdomains = [
-  { name: env.VITE_SUBDOMAIN_1_NAME, url: env.VITE_SUBDOMAIN_1_URL, desc: env.VITE_SUBDOMAIN_1_DESC },
-  { name: env.VITE_SUBDOMAIN_2_NAME, url: env.VITE_SUBDOMAIN_2_URL, desc: env.VITE_SUBDOMAIN_2_DESC },
-  { name: env.VITE_SUBDOMAIN_3_NAME, url: env.VITE_SUBDOMAIN_3_URL, desc: env.VITE_SUBDOMAIN_3_DESC },
-  { name: env.VITE_SUBDOMAIN_4_NAME, url: env.VITE_SUBDOMAIN_4_URL, desc: env.VITE_SUBDOMAIN_4_DESC },
-] as const;
-
-export const RESUME_URL = env.VITE_RESUME_URL;
+export const env = import.meta.env as unknown as Env;
 ```
+`src/env.ts` discovers and validates the numbered subdomain variables at runtime.
 
 ---
 
@@ -719,7 +700,7 @@ EXPOSE 80
 - [ ] `⌘K` / `Ctrl+K` opens Command Palette in both themes
 - [ ] Palette: fuzzy search, ↑↓/Enter/Esc, click, overlay-close all work
 - [ ] Resume button/link opens `VITE_RESUME_URL` in new tab
-- [ ] All 4 subdomains render from `VITE_SUBDOMAIN_*` vars
+- [ ] All configured subdomains render from `VITE_SUBDOMAIN_*` vars
 - [ ] Experience, Projects, Skills data renders identically in both themes
 - [ ] Dark/Light auto-detect + manual toggle persists in `localStorage`
 - [ ] Mobile: single-column, touch targets ≥44px, no horizontal scroll
